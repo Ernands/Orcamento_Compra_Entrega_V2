@@ -71,6 +71,21 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return JSON.parse(body) as T;
 }
 
+/**
+ * The manual matrix can have more than 1,000 item × destination cells.
+ * Read every stable, ordered page instead of silently truncating Supabase REST
+ * responses at the project's API row cap.
+ */
+async function requestAll<T>(path: string): Promise<T[]> {
+  const pageSize = 500;
+  const all: T[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await request<T[]>(`${path}&limit=${pageSize}&offset=${offset}`);
+    all.push(...page);
+    if (page.length < pageSize) return all;
+  }
+}
+
 function destinationFromRow(row: DestinationRow): PurchaseDeliveryDestination {
   return {
     id: row.id,
@@ -110,9 +125,9 @@ function cellFromRow(row: CellRow): PurchaseDeliveryCell {
 
 export async function listPurchaseDeliveryMatrix(): Promise<PurchaseDeliveryMatrix> {
   const [destinations, items, cells] = await Promise.all([
-    request<DestinationRow[]>('purchase_delivery_destinations?select=*&active=eq.true&order=position.asc,id.asc'),
-    request<ItemRow[]>('purchase_delivery_items?select=*&active=eq.true&order=position.asc,id.asc'),
-    request<CellRow[]>('purchase_delivery_cells?select=*'),
+    requestAll<DestinationRow>('purchase_delivery_destinations?select=*&active=eq.true&order=position.asc,id.asc'),
+    requestAll<ItemRow>('purchase_delivery_items?select=*&active=eq.true&order=position.asc,id.asc'),
+    requestAll<CellRow>('purchase_delivery_cells?select=*&order=id.asc'),
   ]);
 
   return {
