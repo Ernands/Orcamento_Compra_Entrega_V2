@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   ArrowDownToLine, Banknote, Building2, ChevronRight, ClipboardList,
   Coins, FileCheck2, FileText, Handshake, Info, Landmark,
@@ -263,10 +264,15 @@ export function BudgetForecastDashboardPage() {
         <label>UF<select value={filters.state} onChange={(e)=>updateFilter('state',e.target.value)}>
           <option value="">Todas</option>{states.map((uf)=><option key={uf} value={uf}>{uf}</option>)}
         </select></label>
-        <label>Loja<select value={filters.storeId} onChange={(e)=>updateFilter('storeId',e.target.value)}>
-          <option value="">Todas</option>{eligibleStores.map((store)=>
-            <option key={store.id} value={store.id}>{store.code} · {store.name} — {store.city}/{store.state}</option>)}
-        </select></label>
+        <label>Loja<StoreSearchSelect
+          value={filters.storeId}
+          onChange={(nextStoreId) => updateFilter('storeId', nextStoreId)}
+          placeholder="Todas"
+          options={eligibleStores.map((store) => ({
+            value: store.id,
+            label: store.code + ' · ' + store.name + ' — ' + store.city + '/' + store.state,
+          }))}
+        /></label>
         <label>Situação da Loja<select value={filters.operation}
           onChange={(e)=>updateFilter('operation',e.target.value as ForecastFilters['operation'])}>
           <option value="all">Todas</option><option value="active">Ativas</option>
