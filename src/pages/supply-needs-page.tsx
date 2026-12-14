@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import { Link2, Search, Unlink } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -162,18 +163,16 @@ export function SupplyNeedsPage() {
             placeholder="Necessidade, loja ou item"
           />
         </label>
-        <select
-          aria-label="Filtrar loja"
+        <StoreSearchSelect
+          ariaLabel="Filtrar loja"
           value={storeId}
-          onChange={(event) => setStoreId(event.target.value)}
-        >
-          <option value="">Todas lojas</option>
-          {stores.map((store) => (
-            <option key={store.storeId} value={store.storeId}>
-              {store.storeCode} - {store.storeName}
-            </option>
-          ))}
-        </select>
+          onChange={setStoreId}
+          placeholder="Todas lojas"
+          options={stores.map((store) => ({
+            value: store.storeId,
+            label: store.storeCode + ' - ' + store.storeName,
+          }))}
+        />
         <select
           aria-label="Filtrar status"
           value={status}
