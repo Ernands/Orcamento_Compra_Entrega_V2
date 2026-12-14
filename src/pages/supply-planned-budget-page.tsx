@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   Boxes,
   Calculator,
@@ -758,14 +759,15 @@ export function SupplyPlannedBudgetPage() {
         </label>
         <label>
           Loja
-          <select value={storeFilter} onChange={(event) => setStoreFilter(event.target.value)}>
-            <option value="">Todas as lojas</option>
-            {stores.map((store) => (
-              <option key={store.id} value={store.id}>
-                {store.code} · {store.name}
-              </option>
-            ))}
-          </select>
+          <StoreSearchSelect
+            value={storeFilter}
+            onChange={setStoreFilter}
+            placeholder="Todas as lojas"
+            options={stores.map((store) => ({
+              value: store.id,
+              label: store.code + ' · ' + store.name,
+            }))}
+          />
         </label>
         <button
           type="button"
