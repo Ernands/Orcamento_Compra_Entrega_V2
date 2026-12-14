@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   Ban,
   ChartNoAxesCombined,
@@ -1646,18 +1647,17 @@ export function SupplyQuotesPage() {
           <option value="expired">Expirada</option>
           <option value="cancelled">Cancelada</option>
         </select>
-        <select
-          aria-label="Filtrar loja"
+        <StoreSearchSelect
+          ariaLabel="Filtrar loja"
           value={storeId}
-          onChange={(event) => setStoreId(event.target.value)}
-        >
-          <option value="">Todas lojas</option>
-          {stores.map((store) => (
-            <option key={store.id} value={store.id}>
-              {store.code}
-            </option>
-          ))}
-        </select>
+          onChange={setStoreId}
+          placeholder="Todas lojas"
+          options={stores.map((store) => ({
+            value: store.id,
+            label: store.code + ' · ' + store.name,
+            searchText: store.city + ' ' + store.state,
+          }))}
+        />
         <select
           aria-label="Filtrar categoria do item"
           value={category}
