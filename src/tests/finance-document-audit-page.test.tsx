@@ -61,7 +61,7 @@ describe('seleção e acesso da conferência', () => {
     expect(listSupplyPurchasesV2).not.toHaveBeenCalled();
     expect(listWorkServices).not.toHaveBeenCalled();
     await user.click(select);
-    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
+    await user.click(screen.getByRole('option', { name: /LOJ-TESTE/ }));
     await waitFor(() => expect(listSupplyPurchasesV2).toHaveBeenCalledWith({
       allRows: true, storeId: 'store-a',
     }));
@@ -120,7 +120,7 @@ describe('seleção e acesso da conferência', () => {
     const storeSelect = screen.getByRole('button', { name: 'Loja' });
     await waitFor(() => expect(storeSelect).toBeEnabled());
     await user.click(storeSelect);
-    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
+    await user.click(screen.getByRole('option', { name: /LOJ-TESTE/ }));
 
     expect(await screen.findByText('Sem arquivo fiscal vinculado')).toBeInTheDocument();
     expect(screen.getByText('1 cadastro(s) sem arquivo — regularizar')).toBeInTheDocument();
@@ -141,7 +141,7 @@ describe('seleção e acesso da conferência', () => {
     const storeSelect = screen.getByRole('button', { name: 'Loja' });
     await waitFor(() => expect(storeSelect).toBeEnabled());
     await user.click(storeSelect);
-    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
+    await user.click(screen.getByRole('option', { name: /LOJ-TESTE/ }));
 
     expect(await screen.findByText(
       'Não foi possível verificar possíveis notas e recibos duplicados em outras lojas. A conferência foi bloqueada para evitar relatório incompleto. Atualize e tente novamente.',
