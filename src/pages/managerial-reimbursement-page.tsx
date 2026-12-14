@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import { ArrowDownToLine, Plus, RefreshCcw, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ErrorState, InlineLoading, Modal } from '../components/ui';
@@ -167,9 +168,17 @@ export function ManagerialReimbursementPage() {
       <div className="managerial-refunds__filters">
         <label>UF <select value={uf} onChange={e=>{setUf(e.target.value);setStoreId('');}}>
           <option value="">Todas</option>{states.map(s=><option key={s}>{s}</option>)}</select></label>
-        <label>Loja <select value={storeId} onChange={e=>setStoreId(e.target.value)}>
-          <option value="">Todas</option>{allRows.filter(r=>!uf||r.state===uf).map(r=>
-            <option key={r.storeId} value={r.storeId}>{r.code} · {r.city}/{r.state}</option>)}</select></label>
+        <label>Loja <StoreSearchSelect
+          value={storeId}
+          onChange={setStoreId}
+          placeholder="Todas"
+          options={allRows
+            .filter((row) => !uf || row.state === uf)
+            .map((row) => ({
+              value: row.storeId,
+              label: row.code + ' · ' + row.city + '/' + row.state,
+            }))}
+        /></label>
         <label>Situação do reembolso <select value={status} onChange={e=>setStatus(e.target.value as typeof status)}>
           <option value="all">Todas</option>
           <option value="with_received">Com reembolso recebido</option>
