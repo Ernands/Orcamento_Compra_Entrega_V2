@@ -55,12 +55,13 @@ describe('seleção e acesso da conferência', () => {
   it('carrega todas as páginas, permite seleção e limpa seleção ao mudar de loja', async () => {
     const user = userEvent.setup();
     render(<FinanceDocumentAuditPage />);
-    const select = screen.getByLabelText('Loja');
+    const select = screen.getByRole('button', { name: 'Loja' });
     await waitFor(() => expect(select).toBeEnabled());
     // Never fetch all purchases and works just to render the store selector.
     expect(listSupplyPurchasesV2).not.toHaveBeenCalled();
     expect(listWorkServices).not.toHaveBeenCalled();
-    await user.selectOptions(select, 'store-a');
+    await user.click(select);
+    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
     await waitFor(() => expect(listSupplyPurchasesV2).toHaveBeenCalledWith({
       allRows: true, storeId: 'store-a',
     }));
@@ -73,7 +74,8 @@ describe('seleção e acesso da conferência', () => {
     expect(button).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Selecionar todos' }));
     expect(button).toBeEnabled();
-    await user.selectOptions(select, 'store-b');
+    await user.click(select);
+    await user.click(screen.getByRole('option', { name: /LOJ-B/ }));
     // Loading swaps out the previous store's table/button; do not assert on a
     // detached node belonging to the previous store's selection.
     await waitFor(() => expect(screen.getByRole('button', { name: /Gerar conferência/ })).toBeDisabled());
@@ -115,9 +117,10 @@ describe('seleção e acesso da conferência', () => {
 
     const user = userEvent.setup();
     render(<FinanceDocumentAuditPage />);
-    const storeSelect = screen.getByLabelText('Loja');
+    const storeSelect = screen.getByRole('button', { name: 'Loja' });
     await waitFor(() => expect(storeSelect).toBeEnabled());
-    await user.selectOptions(storeSelect, 'store-a');
+    await user.click(storeSelect);
+    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
 
     expect(await screen.findByText('Sem arquivo fiscal vinculado')).toBeInTheDocument();
     expect(screen.getByText('1 cadastro(s) sem arquivo — regularizar')).toBeInTheDocument();
@@ -135,9 +138,10 @@ describe('seleção e acesso da conferência', () => {
     vi.mocked(listAuditDocumentCandidates).mockRejectedValue(new Error('403 RLS'));
     const user = userEvent.setup();
     render(<FinanceDocumentAuditPage />);
-    const storeSelect = screen.getByLabelText('Loja');
+    const storeSelect = screen.getByRole('button', { name: 'Loja' });
     await waitFor(() => expect(storeSelect).toBeEnabled());
-    await user.selectOptions(storeSelect, 'store-a');
+    await user.click(storeSelect);
+    await user.click(screen.getByRole('option', { name: /LOJ-A/ }));
 
     expect(await screen.findByText(
       'Não foi possível verificar possíveis notas e recibos duplicados em outras lojas. A conferência foi bloqueada para evitar relatório incompleto. Atualize e tente novamente.',
