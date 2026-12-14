@@ -170,7 +170,8 @@ describe('SupplyComparisonPage', () => {
     const user = userEvent.setup();
     render(<SupplyComparisonPage />);
     await screen.findByText('Fornecedor Local');
-    await user.selectOptions(screen.getByLabelText('Filtrar loja no comparativo'), 'store-1');
+    await user.click(screen.getByRole('button', { name: 'Filtrar loja no comparativo' }));
+    await user.click(screen.getByRole('option', { name: 'LOJ-001 - Loja Um' }));
     expect(screen.getByText('Fornecedor Local')).toBeInTheDocument();
     expect(screen.queryByText('Fornecedor Web')).not.toBeInTheDocument();
   });
