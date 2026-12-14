@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   CheckCircle2,
   CircleAlert,
@@ -588,12 +589,14 @@ export function FinanceAccountReconciliationPage() {
             </label>
             <label>
               Loja
-              <select value={storeFilter} onChange={(event) => setStoreFilter(event.target.value)}>
-                <option value="">Todas</option>
-                {stores
+              <StoreSearchSelect
+                value={storeFilter}
+                onChange={setStoreFilter}
+                placeholder="Todas"
+                options={stores
                   .filter((store) => !stateFilter || store.state === stateFilter)
-                  .map((store) => <option key={store.id} value={store.id}>{store.code} · {store.name}</option>)}
-              </select>
+                  .map((store) => ({ value: store.id, label: store.code + ' · ' + store.name }))}
+              />
             </label>
             <label className="finance-account-search">
               <span><Search size={13} /> Busca</span>
