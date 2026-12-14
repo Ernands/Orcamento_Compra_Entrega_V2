@@ -577,7 +577,8 @@ describe('SupplyQuotesPage', () => {
     expect(await screen.findByRole('button', { name: 'Anexos COT-00001 (1)' })).toBeInTheDocument();
     await user.type(screen.getByLabelText('Buscar cotacoes'), 'Fornecedor Um');
     await user.selectOptions(screen.getByLabelText('Filtrar status'), 'draft');
-    await user.selectOptions(screen.getByLabelText('Filtrar loja'), store.id);
+    await user.click(screen.getByRole('button', { name: 'Filtrar loja' }));
+    await user.click(screen.getByRole('option', { name: 'LOJ-001 · Loja Um' }));
     await user.click(screen.getByRole('button', { name: 'Ver resumo' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Resumo das cotacoes' });
