@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   CalendarDays,
   CheckCircle2,
@@ -709,16 +710,14 @@ export function FinancePaymentsPage() {
             </label>
             <label>
               Loja
-              <select value={storeFilter} onChange={(event) => setStoreFilter(event.target.value)}>
-                <option value="">Todas</option>
-                {visibleStores
+              <StoreSearchSelect
+                value={storeFilter}
+                onChange={setStoreFilter}
+                placeholder="Todas"
+                options={visibleStores
                   .filter((store) => !stateFilter || store.state === stateFilter)
-                  .map((store) => (
-                    <option key={store.id} value={store.id}>
-                      {store.code} · {store.name}
-                    </option>
-                  ))}
-              </select>
+                  .map((store) => ({ value: store.id, label: store.code + ' · ' + store.name }))}
+              />
             </label>
             <label>
               UF
