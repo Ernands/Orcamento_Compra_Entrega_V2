@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   Building2,
   CalendarDays,
@@ -1411,16 +1412,14 @@ export function WorksPage() {
         </label>
         <label className="works-filter">
           Loja
-          <select value={storeFilter} onChange={(event) => setStoreFilter(event.target.value)}>
-            <option value="">Todas as lojas</option>
-            {stores
+          <StoreSearchSelect
+            value={storeFilter}
+            onChange={setStoreFilter}
+            placeholder="Todas as lojas"
+            options={stores
               .filter((store) => !stateFilter || store.state === stateFilter)
-              .map((store) => (
-                <option value={store.id} key={store.id}>
-                  {store.code} · {store.name}
-                </option>
-              ))}
-          </select>
+              .map((store) => ({ value: store.id, label: store.code + ' · ' + store.name }))}
+          />
         </label>
         <label className="works-filter">
           Documentação
