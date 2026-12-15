@@ -12,11 +12,24 @@ function loginMessage(error: unknown): string {
       return 'Este acesso esta inativo. Fale com o administrador.';
     if (error.code === 'ACCOUNT_BLOCKED')
       return 'Este acesso esta bloqueado. Fale com o administrador.';
+    if (error.code === 'INVALID_CREDENTIALS') return 'CPF ou senha invalidos.';
+    if (error.code === 'UNAUTHORIZED' || error.code === 'ORIGIN_DENIED')
+      return 'Nao foi possivel acessar a autenticacao deste ambiente. Verifique a configuracao com o administrador.';
+    if (
+      error.code === 'AUTH_UNAVAILABLE' ||
+      error.code === 'EDGE_FUNCTION_UNAVAILABLE' ||
+      (typeof error.status === 'number' && error.status >= 500)
+    )
+      return 'Servico de autenticacao temporariamente indisponivel. Tente novamente mais tarde.';
   }
-  return 'CPF ou senha invalidos.';
+  // Fail closed without pretending that a network/configuration error is a wrong password.
+  return 'Nao foi possivel validar o acesso agora. Tente novamente ou contate o administrador.';
 }
 
 export function LoginPage() {
+  const isDeployPreview =
+    typeof window !== 'undefined' &&
+    /^deploy-preview-[1-9][0-9]*--implanta-27\.netlify\.app$/i.test(window.location.hostname);
   const [cpf, setCpf] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -77,6 +90,11 @@ export function LoginPage() {
             <span>Acesso ao sistema</span>
             <h2>Bem-vindo</h2>
             <p>Informe suas credenciais para continuar.</p>
+            {isDeployPreview && (
+              <p role="note">
+                Ambiente de homologacao (Supabase DEV): os acessos podem ser diferentes dos usados na producao.
+              </p>
+            )}
           </header>
           <label className="field">
             <span>CPF</span>
