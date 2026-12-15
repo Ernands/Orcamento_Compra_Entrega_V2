@@ -111,7 +111,28 @@ describe('LoginPage', () => {
     await user.type(screen.getByRole('textbox', { name: 'CPF' }), '52998224725');
     await user.type(screen.getByLabelText('Senha'), 'Senha incorreta');
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('CPF ou senha invalidos');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Nao foi possivel validar o acesso agora');
+  });
+
+  it.each([
+    ['INVALID_CREDENTIALS', 'CPF ou senha invalidos', 401],
+    ['UNAUTHORIZED', 'Nao foi possivel acessar a autenticacao deste ambiente', 401],
+    ['ORIGIN_DENIED', 'Nao foi possivel acessar a autenticacao deste ambiente', 403],
+    ['AUTH_UNAVAILABLE', 'Servico de autenticacao temporariamente indisponivel', 503],
+    ['EDGE_FUNCTION_UNAVAILABLE', 'Servico de autenticacao temporariamente indisponivel', undefined],
+    ['EDGE_FUNCTION_ERROR', 'Servico de autenticacao temporariamente indisponivel', 502],
+  ])('diferencia erro tecnico de credenciais: %s', async (code, message, status) => {
+    const user = userEvent.setup();
+    login.mockRejectedValue(new EdgeFunctionError('Falha segura', code, status));
+    render(
+      <MemoryRouter>
+        <LoginPage />
+      </MemoryRouter>,
+    );
+    await user.type(screen.getByRole('textbox', { name: 'CPF' }), '52998224725');
+    await user.type(screen.getByLabelText('Senha'), 'senha de exemplo');
+    await user.click(screen.getByRole('button', { name: 'Entrar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
   });
 
   it.each([
