@@ -121,7 +121,7 @@ describe('LoginPage', () => {
     ['AUTH_UNAVAILABLE', 'Servico de autenticacao temporariamente indisponivel', 503],
     ['EDGE_FUNCTION_UNAVAILABLE', 'Servico de autenticacao temporariamente indisponivel', undefined],
     ['EDGE_FUNCTION_ERROR', 'Servico de autenticacao temporariamente indisponivel', 502],
-  ])('diferencia erro tecnico de credenciais: %s', async (code, message, status) => {
+  ] as const)('diferencia erro tecnico de credenciais: %s', async (code, message, status) => {
     const user = userEvent.setup();
     login.mockRejectedValue(new EdgeFunctionError('Falha segura', code, status));
     render(
