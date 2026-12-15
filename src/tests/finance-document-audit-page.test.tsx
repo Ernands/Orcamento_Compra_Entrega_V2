@@ -86,7 +86,8 @@ describe('seleção e acesso da conferência', () => {
       allRows: true, includeComponents: true, storeId: 'store-b',
     });
     await waitFor(() => expect(screen.queryByText('Serviço sem pagamentos')).not.toBeInTheDocument());
-    await user.selectOptions(select, 'store-a');
+    await user.click(select);
+    await user.click(screen.getByRole('option', { name: /LOJ-TESTE/ }));
     expect(await screen.findByText('Serviço sem pagamentos')).toBeInTheDocument();
     // Per-user cache avoids a second RLS query when revisiting a loaded store.
     expect(listSupplyPurchasesV2).toHaveBeenCalledTimes(2);
