@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FileArchive, FileSearch, RefreshCcw, Search } from 'lucide-react';
 import { useSession } from '../app/session-provider';
@@ -253,25 +254,23 @@ export function FinanceDocumentAuditPage() {
       <section className="document-audit-toolbar" aria-label="Seleção da loja">
         <label>
           Loja
-          <select
-            aria-label="Loja"
+          <StoreSearchSelect
+            ariaLabel="Loja"
             value={storeId}
             disabled={loading || busy}
-            onChange={(event) => {
-              setStoreId(event.target.value);
+            onChange={(nextStoreId) => {
+              setStoreId(nextStoreId);
               setSelected(new Set());
               setQuery('');
               setResult(null);
               setError(null);
             }}
-          >
-            <option value="">Selecione uma loja</option>
-            {stores.map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                {entry.code} · {entry.city}/{entry.state} · {entry.name}
-              </option>
-            ))}
-          </select>
+            placeholder="Selecione uma loja"
+            options={stores.map((entry) => ({
+              value: entry.id,
+              label: entry.code + ' · ' + entry.city + '/' + entry.state + ' · ' + entry.name,
+            }))}
+          />
         </label>
         <div className="document-audit-recipient">
           <strong>Destinatários aceitos</strong>

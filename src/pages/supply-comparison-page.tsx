@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import { Clock3, ExternalLink, Search, Tag, Truck } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EmptyState, ErrorState, InlineLoading, StatusBadge } from '../components/ui';
@@ -276,21 +277,19 @@ export function SupplyComparisonPage() {
             </div>
           </div>
         </details>
-        <select
-          aria-label="Filtrar loja no comparativo"
+        <StoreSearchSelect
+          ariaLabel="Filtrar loja no comparativo"
           value={storeId}
-          onChange={(event) => {
-            setStoreId(event.target.value);
+          onChange={(nextStoreId) => {
+            setStoreId(nextStoreId);
             setNeedId('');
           }}
-        >
-          <option value="">Todas lojas</option>
-          {stores.map((store) => (
-            <option key={store.storeId} value={store.storeId}>
-              {store.storeCode} - {store.storeName}
-            </option>
-          ))}
-        </select>
+          placeholder="Todas lojas"
+          options={stores.map((store) => ({
+            value: store.storeId,
+            label: store.storeCode + ' - ' + store.storeName,
+          }))}
+        />
         <select
           aria-label="Filtrar item no comparativo"
           value={itemId}

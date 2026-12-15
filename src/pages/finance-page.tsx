@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   Building2,
   CalendarDays,
@@ -967,20 +968,15 @@ export function FinancePage() {
         </label>
         <label className="finance-filter">
           Loja
-          <select
-            aria-label="Filtrar por loja"
+          <StoreSearchSelect
+            ariaLabel="Filtrar por loja"
             value={storeFilter}
-            onChange={(event) => setStoreFilter(event.target.value)}
-          >
-            <option value="">Todas as lojas</option>
-            {visibleStores
+            onChange={setStoreFilter}
+            placeholder="Todas as lojas"
+            options={visibleStores
               .filter((store) => !stateFilter || store.state === stateFilter)
-              .map((store) => (
-                <option key={store.id} value={store.id}>
-                  {store.code} · {store.name}
-                </option>
-              ))}
-          </select>
+              .map((store) => ({ value: store.id, label: store.code + ' · ' + store.name }))}
+          />
         </label>
         <label className="finance-store-close-filter">
           Status da loja

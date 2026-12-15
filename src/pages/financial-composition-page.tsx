@@ -1,3 +1,4 @@
+import { StoreSearchSelect } from '../components/store-search-select';
 import {
   ArrowDownToLine, Building2, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, FileText,
   Landmark, ReceiptText, RefreshCcw, Search, WalletCards,
@@ -226,14 +227,18 @@ export function FinancialCompositionPage() {
       </header>
       <section className="financial-composition__filters" aria-label="Filtros da Composição Financeira">
         <label>Loja
-          <select value={storeId} onChange={(event)=>{
-            setStoreId(event.target.value);resetDetailView();}}>
-            <option value="">Todas as lojas — consolidado</option>
-            {(data?.stores||[]).map((store)=>
-              <option value={store.id} key={store.id}>
-                {store.code} · {store.name} — {store.city}/{store.state}
-              </option>)}
-          </select>
+          <StoreSearchSelect
+            value={storeId}
+            onChange={(nextStoreId) => {
+              setStoreId(nextStoreId);
+              resetDetailView();
+            }}
+            placeholder="Todas as lojas — consolidado"
+            options={(data?.stores || []).map((store) => ({
+              value: store.id,
+              label: store.code + ' · ' + store.name + ' — ' + store.city + '/' + store.state,
+            }))}
+          />
         </label>
         <label>Grupo
           <select value={group} onChange={(event)=>{
