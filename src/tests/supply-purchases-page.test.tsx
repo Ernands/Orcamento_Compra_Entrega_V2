@@ -245,6 +245,54 @@ function renderPage(current: PurchaseV2 | PurchaseV2[] = purchase) {
 }
 
 describe('SupplyPurchasesPage V2', () => {
+  it('filtra pagamentos nao realizados, parciais e completos sem confundir com status da compra', async () => {
+    const user = userEvent.setup();
+    const complete = {
+      ...purchase, id: 'purchase-complete', code: 'CMP-10001', status: 'purchased' as const,
+    };
+    const unpaid = {
+      ...purchase, id: 'purchase-unpaid', code: 'CMP-10002',
+      payments: [{ ...purchase.payments[0], id: 'payment-planned', status: 'planned' as const }],
+    };
+    const partial = {
+      ...purchase, id: 'purchase-partial', code: 'CMP-10003', status: 'in_progress' as const,
+      payments: [{ ...purchase.payments[0], id: 'payment-partial', amount: '100' }],
+    };
+    const approved = {
+      ...purchase, id: 'purchase-not-ordered', code: 'CMP-10004', status: 'approved' as const,
+      orders: [], payments: [],
+    };
+    renderPage([complete, unpaid, partial, approved]);
+
+    expect(await screen.findByText('CMP-10001')).toBeInTheDocument();
+    const filter = screen.getByRole('combobox', { name: 'Situação do pagamento' });
+    expect(filter).toHaveValue('');
+    await user.selectOptions(filter, 'unpaid');
+    expect(screen.getByText('CMP-10002')).toBeInTheDocument();
+    expect(screen.queryByText('CMP-10001')).not.toBeInTheDocument();
+    expect(screen.queryByText('CMP-10003')).not.toBeInTheDocument();
+    // An approved quote with no active purchase orders has no payable balance.
+    expect(screen.queryByText('CMP-10004')).not.toBeInTheDocument();
+
+    await user.selectOptions(filter, 'partial');
+    expect(screen.getByText('CMP-10003')).toBeInTheDocument();
+    expect(screen.queryByText('CMP-10002')).not.toBeInTheDocument();
+
+    await user.selectOptions(filter, 'complete');
+    expect(screen.getByText('CMP-10001')).toBeInTheDocument();
+    expect(screen.queryByText('CMP-10003')).not.toBeInTheDocument();
+
+    await user.selectOptions(filter, '');
+    expect(screen.getByText('CMP-10004')).toBeInTheDocument();
+
+    // Filters remain composable, not an alternative to purchase status.
+    await user.selectOptions(filter, 'partial');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Status da compra' }), 'purchased');
+    expect(screen.queryByText('CMP-10003')).not.toBeInTheDocument();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Status da compra' }), 'in_progress');
+    expect(screen.getByText('CMP-10003')).toBeInTheDocument();
+  });
+
   beforeEach(() => {
     vi.mocked(useSession).mockReturnValue({ can: () => true } as never);
     vi.mocked(createSupplyPurchaseBatchOperationV2).mockResolvedValue([
