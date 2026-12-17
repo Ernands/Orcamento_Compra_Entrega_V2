@@ -59,6 +59,8 @@ export type Capability =
   | 'purchases.view'
   | 'purchases.edit'
   | 'purchases.approve'
+  | 'purchase_delivery.view'
+  | 'purchase_delivery.manage'
   | 'finance.view'
   | 'finance.manage'
   | 'finance.overview_view'

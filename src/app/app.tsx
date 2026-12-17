@@ -40,6 +40,7 @@ const SupplyPlannedBudgetDetailPage = lazy(() => import('../pages/supply-planned
 const SupplyItemDetailPage = lazy(() => import('../pages/supply-item-detail-page').then((module) => ({ default: module.SupplyItemDetailPage })));
 const SupplyNeedsPage = lazy(() => import('../pages/supply-needs-page').then((module) => ({ default: module.SupplyNeedsPage })));
 const SupplyPurchasesPage = lazy(() => import('../pages/supply-purchases-page').then((module) => ({ default: module.SupplyPurchasesPage })));
+const SupplyPurchaseDeliveryPage = lazy(() => import('../pages/supply-purchase-delivery-page').then((module) => ({ default: module.SupplyPurchaseDeliveryPage })));
 const SupplyQuotesPage = lazy(() => import('../pages/supply-quotes-page').then((module) => ({ default: module.SupplyQuotesPage })));
 
 
@@ -305,6 +306,14 @@ export function App() {
               element={
                 <RequireCapability capability="purchases.view">
                   <SupplyPurchasesRoute />
+                </RequireCapability>
+              }
+            />
+            <Route
+              path="suprimentos/gerenciamento-compra-entrega"
+              element={
+                <RequireCapability capability="purchase_delivery.view">
+                  <SupplyPurchaseDeliveryPage />
                 </RequireCapability>
               }
             />

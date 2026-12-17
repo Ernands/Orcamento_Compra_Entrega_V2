@@ -83,7 +83,8 @@ function AppShellContent() {
     can('planned_budget.view') ||
     can('suppliers.view') ||
     can('quotes.view') ||
-    can('purchases.view');
+    can('purchases.view') ||
+    can('purchase_delivery.view');
   const canViewImplementationSection =
     can('stores.view') || can('checklists.view') || can('implementation.view');
 
@@ -295,6 +296,12 @@ function AppShellContent() {
                   <NavLink to="/suprimentos/compras" onClick={() => setMobileOpen(false)}>
                     <ShoppingCart size={19} />
                     Compras
+                  </NavLink>
+                )}
+                {can('purchase_delivery.view') && (
+                  <NavLink to="/suprimentos/gerenciamento-compra-entrega" onClick={() => setMobileOpen(false)}>
+                    <Truck size={19} />
+                    Gerenciamento compra/entrega
                   </NavLink>
                 )}
               </>
